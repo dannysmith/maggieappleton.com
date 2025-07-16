@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import PageWrapper from "../components/layouts/PageWrapper.astro";
+import Title1 from "../components/mdx/typography/Title1.astro";
+
+const demo = await getCollection("demo", ({ data }) => !data.draft);
+const sortedDemo = demo.sort(
+	(a, b) => new Date(b.data.updated).getTime() - new Date(a.data.updated).getTime(),
+);
+---
+
+<Layout title="MDX Components Demo">
+	<PageWrapper>
+		<Title1>MDX Components Demo</Title1>
+		<p>This section showcases all the MDX components available in this Astro site.</p>
+		
+		<section class="demo-list">
+			{
+				sortedDemo.map((demo) => (
+					<a href={`/${demo.id}`} class="demo-link">
+						<div class="demo-card">
+							<h3>{demo.data.title}</h3>
+							<p>{demo.data.description}</p>
+						</div>
+					</a>
+				))
+			}
+		</section>
+	</PageWrapper>
+</Layout>
+
+<style>
+	.demo-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: var(--space-m);
+		margin-top: var(--space-l);
+	}
+
+	.demo-link {
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.demo-card {
+		background: var(--color-cream);
+		border-radius: var(--border-radius-base);
+		padding: var(--space-m);
+		transition: all 0.3s ease-in-out;
+		border: 1px solid var(--color-tinted-cream);
+		height: 100%;
+	}
+
+	.demo-card:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		border-color: var(--color-sea-blue);
+	}
+
+	.demo-card h3 {
+		margin: 0 0 var(--space-2xs) 0;
+		color: var(--color-gray-800);
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+	}
+
+	.demo-card p {
+		margin: 0;
+		color: var(--color-gray-600);
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+	}
+</style>

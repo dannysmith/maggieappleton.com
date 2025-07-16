@@ -3,22 +3,15 @@ import type { CollectionEntry } from "astro:content";
 import type { MarkdownHeading } from "astro";
 import Layout from "./Layout.astro";
 import { Icon } from "astro-icon/components";
-import Backlinks from "../components/layouts/Backlinks.astro";
-import WebMentions from "../components/layouts/WebMentions.astro";
-import linkMaps from "../links.json";
 import GrowthIcon from "../components/layouts/GrowthIcon.astro";
 import Dates from "../components/layouts/Dates.astro";
 import Topics from "../components/layouts/Topics.astro";
-
-// You'll need to find Astro alternatives for these React components:
-// - BackToTop
 
 type Props = {
 	frontmatter:
 		| CollectionEntry<"essays">["data"]
 		| CollectionEntry<"notes">["data"]
-		| CollectionEntry<"patterns">["data"]
-		| CollectionEntry<"talks">["data"];
+		| CollectionEntry<"demo">["data"];
 	headings: MarkdownHeading[];
 };
 
@@ -27,15 +20,12 @@ const { frontmatter } = Astro.props;
 // Get the current page's slug from the URL
 const currentSlug = Astro.url.pathname.replace(/^\/|\/$/g, "");
 
-// Find the current post in linkMaps
-const currentPost = linkMaps.find((post) => post.slug === currentSlug);
+// Simplified version - no backlinks or webmentions
+const backlinks = [];
 
-// Get backlinks for the current post
-const backlinks = currentPost?.inboundLinks || [];
-
-// Only essays and talks have cover images
+// Only essays have cover images in simplified version
 const coverImage =
-	frontmatter.type === "essay" || frontmatter.type === "talk"
+	frontmatter.type === "essay"
 		? frontmatter.cover?.src
 		: undefined;
 ---
@@ -89,10 +79,6 @@ const coverImage =
 	<main class="styled-main">
 		<slot />
 	</main>
-
-	{backlinks.length ? <Backlinks backlinks={backlinks} /> : null}
-
-	<WebMentions postSlug={currentSlug} hasBacklinks={backlinks.length > 0} />
 </Layout>
 
 <style>

@@ -1,14 +1,13 @@
 ---
 import MainNavLinks from "./MainNavLinks.astro";
-import Logo from "../../animated-icons/Logo.astro";
 import MobileMenu from "./MobileMenu.astro";
 import { Icon } from "astro-icon/components";
 ---
 
 <nav class="navbar" transition:persist>
-	<a href="/" aria-label="home">
+	<a href="/" aria-label="home" class="logo-link">
 		<span class="visually-hidden">Home</span>
-		<Logo />
+		<span class="logo-text">Astro Showcase</span>
 	</a>
 	<div class="right-hand-side">
 		<MainNavLinks />
@@ -74,6 +73,18 @@ import { Icon } from "astro-icon/components";
 		.mobile-menu-toggle {
 			display: block;
 		}
+	}
+
+	.logo-link {
+		text-decoration: none;
+		color: var(--color-gray-800);
+	}
+	
+	.logo-text {
+		font-family: var(--font-serif);
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+		color: var(--color-gray-800);
 	}
 
 	@keyframes fadeIn {

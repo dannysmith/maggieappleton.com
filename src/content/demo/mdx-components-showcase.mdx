@@ -1,0 +1,163 @@
+---
+title: "MDX Components Showcase"
+description: "A demonstration of all the MDX components available in this Astro site"
+startDate: 2025-01-16
+updated: 2025-01-16
+type: demo
+growthStage: evergreen
+---
+
+import Title1 from "../../components/mdx/typography/Title1.astro";
+import Title2 from "../../components/mdx/typography/Title2.astro";
+import Title3 from "../../components/mdx/typography/Title3.astro";
+import Title4 from "../../components/mdx/typography/Title4.astro";
+import Highlight from "../../components/mdx/typography/Highlight.astro";
+import SmallCaps from "../../components/mdx/typography/SmallCaps.astro";
+import Alert from "../../components/mdx/Alert.astro";
+import Center from "../../components/mdx/Center.astro";
+import GridColumns from "../../components/mdx/GridColumns.astro";
+import Spacer from "../../components/mdx/Spacer.astro";
+import SimpleCard from "../../components/mdx/SimpleCard.astro";
+import QuoteCard from "../../components/mdx/QuoteCard.astro";
+import Accordion from "../../components/mdx/Accordion.astro";
+import ButtonLink from "../../components/mdx/ButtonLink.astro";
+import Disclaimer from "../../components/mdx/Disclaimer.astro";
+import Draft from "../../components/mdx/Draft.astro";
+import ComingSoon from "../../components/mdx/ComingSoon.astro";
+import Tooltip from "../../components/mdx/Tooltip.astro";
+import BasicImage from "../../components/mdx/BasicImage.astro";
+
+# MDX Components Showcase
+
+This page demonstrates all the available MDX components in this Astro site. These components show various patterns of composition, styling, and interactivity in Astro.
+
+## Typography Components
+
+### Title Components
+
+<Title1>This is Title1</Title1>
+<Title2>This is Title2</Title2>
+<Title3>This is Title3</Title3>
+<Title4>This is Title4</Title4>
+
+### Text Enhancement
+
+<Highlight>This text is highlighted using the Highlight component</Highlight>
+
+<SmallCaps>This text uses small caps styling</SmallCaps>
+
+## Alert and Status Components
+
+<Alert>
+This is an alert component that draws attention to important information.
+</Alert>
+
+<Disclaimer>
+This is a disclaimer component used to provide important legal or contextual information.
+</Disclaimer>
+
+<Draft>
+This component indicates that content is still in draft form.
+</Draft>
+
+<ComingSoon>
+This component indicates that content is coming soon.
+</ComingSoon>
+
+## Layout Components
+
+### Center Component
+
+<Center>
+This content is centered using the Center component.
+</Center>
+
+### Grid Columns
+
+<GridColumns>
+<div>
+**Column 1**
+This is the first column in a grid layout.
+</div>
+<div>
+**Column 2**
+This is the second column in a grid layout.
+</div>
+</GridColumns>
+
+### Spacer Component
+
+<Spacer size="large" />
+
+This content has extra spacing above it thanks to the Spacer component.
+
+## Card Components
+
+### Simple Card
+
+<SimpleCard>
+This is a simple card component that provides a basic container with styling.
+</SimpleCard>
+
+### Quote Card
+
+<QuoteCard cite="Author Name">
+This is a quote card that provides attribution and special styling for quotations.
+</QuoteCard>
+
+## Interactive Components
+
+### Accordion
+
+<Accordion title="Click to expand">
+This content is hidden by default and revealed when the accordion is expanded. This demonstrates client-side interactivity in Astro components.
+</Accordion>
+
+### Tooltip
+
+<Tooltip text="This is tooltip text">
+Hover over this text to see the tooltip component in action.
+</Tooltip>
+
+### Button Link
+
+<ButtonLink href="#top">
+Go to Top
+</ButtonLink>
+
+## Media Components
+
+### Basic Image
+
+<BasicImage 
+  src="/images/placeholder.jpg" 
+  alt="Placeholder image" 
+  width="400"
+  height="300"
+/>
+
+## Component Composition
+
+These components can be combined in various ways:
+
+<Center>
+<SimpleCard>
+<Title3>Nested Components</Title3>
+<Highlight>This demonstrates how components can be nested within each other.</Highlight>
+<Spacer size="medium" />
+<ButtonLink href="#demo">
+Learn More
+</ButtonLink>
+</SimpleCard>
+</Center>
+
+## Styling Patterns
+
+Each component demonstrates different Astro styling patterns:
+
+- **Scoped CSS**: Components use Astro's scoped styling
+- **CSS Custom Properties**: Many components use CSS variables for theming
+- **Responsive Design**: Components adapt to different screen sizes
+- **Component Composition**: Components are designed to work together
+
+This showcase demonstrates the fundamental patterns of Astro component development and how they can be used to create rich, interactive content.

@@ -48,86 +48,30 @@ declare global {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<meta
-			name="google-site-verification"
-			content="DQjzoQ_jeforeKNzt5jAvs0u0_gxGJKYoaYfpGdXt2A"
-		/>
-		<link
-			rel="apple-touch-icon"
-			sizes="180x180"
-			href="/images/favicon/apple-touch-icon.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="32x32"
-			href="/images/favicon/favicon-32x32.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="16x16"
-			href="/images/favicon/favicon-16x16.png"
-		/>
-		<link rel="manifest" href="/manifest.json" />
-		<link
-			rel="alternate"
-			type="application/rss+xml"
-			title="Maggie Appleton's RSS Feed"
-			href="/rss.xml"
-		/>
-		<link
-			rel="webmention"
-			href="https://webmention.io/maggieappleton.com/webmention"
-		/>
-
-		<link
-			rel="pingback"
-			href="https://webmention.io/maggieappleton.com/xmlrpc"
-		/>
-		<link rel="me" href="https://bsky.app/profile/maggieappleton.com" />
 		<link rel="canonical" href={canonicalURL} />
-		<script
-			type="text/partytown"
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-PT3NSRSMLT"></script>
-		<script type="text/partytown">
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-			gtag("config", "G-PT3NSRSMLT");
-		</script>
 		<SEO
 			title={title}
 			description={desc ||
-				"Maggie's digital garden filled with visual essays on programming, design, and anthropology"}
+				"Astro Component Showcase - Learn component patterns, composition, and styling"}
 			canonical={canonicalURL}
 			openGraph={{
 				basic: {
 					type: "website",
 					url: canonicalURL,
-					title: title || "Maggie Appleton",
+					title: title || "Astro Component Showcase",
 					image: ogImageURL.toString(),
 				},
 				optional: {
-					locale: "en_GB",
+					locale: "en_US",
 					description:
 						desc ||
-						"Maggie's digital garden filled with visual essays on programming, design, and anthropology",
+						"Astro Component Showcase - Learn component patterns, composition, and styling",
 				},
 				image: {
-					alt: title || "Maggie Appleton's digital garden",
+					alt: title || "Astro Component Showcase",
 					width: 1200,
 					height: 630,
 				},
-			}}
-			twitter={{
-				creator: "@mappletons",
-				card: "summary_large_image",
-				image: ogImageURL.toString(),
-				imageAlt: title || "Maggie Appleton's digital garden",
 			}}
 		/>
 	</head>
@@ -144,6 +88,5 @@ declare global {
 				content-visibility: auto;
 			}
 		</style>
-		<script async src="https://platform.twitter.com/widgets.js"></script>
 	</body>
 </html>
